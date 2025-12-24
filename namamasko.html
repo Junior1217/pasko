@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄Namamasko Po</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+     body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: flex-start;   /* 🔥 changed */
+      justify-content: center;
+      color: #fff;
+      overflow-x: hidden;        /* 🔥 allow vertical scroll */
+      padding: 20px 0;           /* 🔥 space for mobile */
+     }
+
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 22px;
+      text-align: center;
+      max-width: 520px;
+      width: 92%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    h2 { font-size: 1.3rem; margin: 18px 0 10px; font-weight: 600; }
+
+    p { font-size: 1.05rem; margin-bottom: 18px; opacity: 0.95; }
+
+    input {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      width: 80%;
+      max-width: 300px;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border-radius: 30px;
+      border: none;
+      background: #e63946;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin: 6px;
+    }
+
+    button.secondary { background: #2a9d8f; }
+
+    button:hover { transform: scale(1.06); filter: brightness(1.05); }
+
+    .message { margin-top: 18px; font-size: 1.15rem; font-weight: 500; min-height: 36px; }
+
+    /* Pamasko Section */
+    .pamasko {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .gcash-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .gcash-info {
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .gcash-info span { font-weight: 600; }
+
+    .qr {
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .qr img { width: 180px; height: 180px; }
+
+    footer { margin-top: 22px; font-size: 0.8rem; opacity: 0.7; }
+
+    /* Snow animation */
+    .snowflake { position: fixed; top: -10px; color: white; animation: fall linear infinite; opacity: 0.85; }
+    @keyframes fall { to { transform: translateY(110vh); } }
+
+    @media (max-width: 480px) {
+      .gcash-box { grid-template-columns: 1fr; text-align: center; }
+      .gcash-info { text-align: center; }
+    }
+  
+  @media (max-width: 480px) {
+  .card {
+    padding: 24px;        /* smaller padding */
+    border-radius: 18px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .qr img {
+    max-width: 110%;         /* bigger QR for scanning */
+    height: auto;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+      <div class="pamasko">
+      <h2>🎁 Namamasko Po 🎁</h2>
+      <p>Merry Christmas, baka naman</p>
+
+      <div class="gcash-box">
+        <div class="gcash-info">
+          <div><span>Method:</span> GCash</div>
+          <div><span>GCash Number:</span> 0935 938 6414</div>
+          <div><span>Message:</span> Namamasko po!!🎄</div>
+          <br />
+          <button class="secondary" onclick="copyNumber()">Copy Number</button>
+        </div>
+
+        <div class="qr">
+          <img src="QRCODE.jpg" alt="Official GCash / InstaPay QR Code" />
+            <p style="color:#000; font-size:0.8rem; margin-top:8px;">
+             Scan using <strong>GCash App</strong>
+            </p>
+</div>
+
+      </div>
+    </div>
+
+    <footer>Made by Rein❤️ | Merry Christmas & Happy Holidays</footer>
+  </div>
+
+  <script>
+    function sendGreeting() {
+      const name = document.getElementById('nameInput').value.trim();
+      const messageDiv = document.getElementById('message');
+
+      if (name === '') {
+        messageDiv.innerHTML = "🎅 Please enter your name to receive a greeting!";
+        return;
+      }
+
+      const greetings = [
+        `🎁 Merry Christmas, ${name}! May your days be bright and cheerful.` ,
+        `❄️ Warm Christmas wishes to you, ${name}! Enjoy the season.` ,
+        `🌟 Happy Holidays, ${name}! May your heart be full of joy.` ,
+        `🎄 Season's Greetings, ${name}! Wishing you love and laughter.`
+      ];
+
+      messageDiv.innerHTML = greetings[Math.floor(Math.random() * greetings.length)];
+    }
+
+    function copyNumber() {
+      navigator.clipboard.writeText('09359386414');
+      alert('GCash number copied! Thank you po ❤️');
+    }
+
+    function createSnowflake() {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      snowflake.innerHTML = '❄';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.animationDuration = 3 + Math.random() * 5 + 's';
+      snowflake.style.fontSize = 10 + Math.random() * 20 + 'px';
+      document.body.appendChild(snowflake);
+      setTimeout(() => snowflake.remove(), 8000);
+    }
+
+    setInterval(createSnowflake, 300);
+  </script>
+
+</body>
+</html>
